@@ -7,7 +7,7 @@ smtp_port = 587
 sender_email = ""
 sender_password = ""
 receiver_email = ""
-html_page_link = "file:///path/to/lab4/index.html"
+html_page_link = "file:///path/to/lab_4/index.html"
 
 subject = "Verify your card - action required"
 body = """
