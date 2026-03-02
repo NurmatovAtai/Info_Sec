@@ -1,0 +1,62 @@
+Lab 9: Package Management in Linux - Task Solution
+
+Task: Install and explore nginx using apt commands.
+
+--------------------------------------------------
+Step 1: Update package list
+--------------------------------------------------
+sudo apt update
+# Refreshes list of available packages from repositories
+# Does NOT install or upgrade anything yet
+
+--------------------------------------------------
+Step 2: Search for nginx
+--------------------------------------------------
+sudo apt search nginx
+# Shows nginx and related packages with descriptions
+
+--------------------------------------------------
+Step 3: Check nginx dependencies
+--------------------------------------------------
+apt-cache depends nginx
+# Shows all packages nginx requires (libssl, libpcre, zlib, etc.)
+
+--------------------------------------------------
+Step 4: Install nginx
+--------------------------------------------------
+sudo apt install nginx
+# Downloads and installs nginx + all dependencies automatically
+
+--------------------------------------------------
+Step 5: Verify installation
+--------------------------------------------------
+nginx -v
+# Shows installed nginx version
+
+sudo systemctl start nginx       # Start nginx service
+sudo systemctl status nginx      # Check if running
+sudo systemctl enable nginx      # Auto-start on boot
+
+# Test in browser or terminal:
+curl http://localhost
+# Should return the nginx default welcome HTML page
+
+--------------------------------------------------
+Step 6: Explore nginx
+--------------------------------------------------
+# View main config file
+cat /etc/nginx/nginx.conf
+
+# View default web root
+ls /var/www/html/
+
+# View nginx logs
+cat /var/log/nginx/access.log
+cat /var/log/nginx/error.log
+
+--------------------------------------------------
+Step 7: Remove nginx
+--------------------------------------------------
+sudo apt remove nginx         # Remove but keep config files
+sudo apt purge nginx          # Remove including config files
+sudo apt autoremove      

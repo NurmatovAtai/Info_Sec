@@ -1,0 +1,34 @@
+Task: # Create test setup
+touch testfile.txt
+ls -la testfile.txt  # Current owner/group/youruser:yourgroup
+
+# Change group
+sudo chgrp labgroup testfile.txt
+ls -la  # Now youruser:labgroup
+
+# Change owner
+sudo chown labuser testfile.txt
+ls -la  # labuser:labgroup
+
+# Set group write perms
+chmod 775 testfile.txt  # rwxrwxr-x
+
+# Test access (as labgroup member: write ok; outsider: no write)
+
+
+Example:
+$ touch file.txt
+$ ls -la
+-rw-r--r-- 1 artishoke staff 0 Feb 28 12:00 file.txt
+
+# Change owner and group:
+$ sudo chown lab6user:lab6group file.txt
+$ ls -la
+-rw-r--r-- 1 lab6user lab6group 0 Feb 28 12:00 file.txt
+
+# Test access as another user:
+$ sudo -u lab6user cat file.txt
+$ sudo -u lab6user echo "hi" >> file.txt
+# If permission denied, adjust:
+$ sudo chmod 640 file.txt
+$ sudo -u lab6user cat file.txt

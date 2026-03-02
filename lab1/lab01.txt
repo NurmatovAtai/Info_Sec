@@ -1,0 +1,34 @@
+Lab 1: Comprehending UNIX Terminal Commands - Task Solutions
+
+Task 1: Create two directories and move all files instead of copying
+
+The lab shows copying with 'cp' then deleting with 'rm'. To move directly, use 'mv' command.
+
+Steps (starting from /home, adjust path if needed):
+
+cd /home
+mkdir source_dir
+cd source_dir
+touch file1.txt file2.txt
+cd ..
+mkdir target_dir
+mv source_dir/* target_dir/
+ls target_dir/
+ls source_dir/
+
+This moves all files using wildcard '*'. Source_dir is now empty, target_dir has the files.
+
+Task 2: Discover tar command
+
+Use 'tar --help' for full options.
+
+'tar' archives/compresses files or directories.
+
+Examples:
+- Create archive: tar -cvf archive.tar source_dir/  (c=create, v=verbose, f=file)
+- Extract: tar -xvf archive.tar  (x=extract)
+- Compress with gzip: tar -czvf archive.tar.gz source_dir/  (z=gzip)
+
+Test: tar -cvf test.tar target_dir/
+tar -tvf test.tar  (list contents)
+tar -xvf test.tar  (extract)

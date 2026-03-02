@@ -1,0 +1,71 @@
+Lab 10: Configuring NGINX - Task Solution
+
+Task: Explore nginx proxy_pass parameter to forward requests to a running API.
+
+NGINX as a reverse proxy forwards client requests to backend APIs (Node.js, Flask, FastAPI).
+This allows NGINX to handle SSL, load balancing, and caching while the API focuses on logic.
+
+--------------------------------------------------
+Example: Flask API + NGINX Reverse Proxy
+--------------------------------------------------
+
+Scenario: Flask API runs on localhost:5000, NGINX forwards requests from port 80 to it.
+
+--------------------------------------------------
+Step 1: Create a simple Flask API
+--------------------------------------------------
+Create file: /home/api.py
+
+#!/usr/bin/env python3
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return jsonify({"message": "Hello from Flask API!", "status": "success"})
+
+@app.route('/api/users')
+def users():
+    return jsonify({"users": ["Alice", "Bob", "Charlie"]})
+
+@app.route('/api/status')
+def status():
+    return jsonify({"api": "running", "version": "1.0"})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
+
+Make executable and run:
+  chmod +x /home/api.py
+  python3 /home/api.py
+
+API runs at http://localhost:5000
+
+--------------------------------------------------
+Step 2: Install NGINX
+--------------------------------------------------
+sudo apt update
+sudo apt install nginx
+
+--------------------------------------------------
+Step 3: Configure NGINX with proxy_pass
+--------------------------------------------------
+Create config file: /etc/nginx/sites-available/api_proxy
+
+sudo nano /etc/nginx/sites-available/api_proxy
+
+Paste this configuration:
+
+server {
+    listen 80;
+    server_name localhost;
+
+    location /api/ {
+        # Forward requests to Flask API
+        proxy_pass http://127.0.0.1:5000/;
+
+        # Pass client info to backend
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    

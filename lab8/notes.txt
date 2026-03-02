@@ -1,0 +1,96 @@
+Lab 8: Vim basics
+Date: 2026-03-02
+
+Goal
+Practice basic Vim editing, saving, and extra commands (search, replace, yank/paste, split windows).
+
+Setup
+- Install Vim: sudo apt install vim
+- Open the file: vim file.txt
+
+Basic editing
+- Enter insert mode: i
+- Exit insert mode: Esc
+- Delete current line: dd
+- Delete all content: :%d
+- Save: :w
+- Save and quit: :wq
+
+Extra commands
+- Search: /word then press n for next match
+- Replace in line: :s/old/new
+- Replace all: :%s/old/new/g
+- Yank line: yy
+- Paste below: p
+- Split horizontally: :split
+- Split vertically: :vsplit
+- Switch split: Ctrl-w w
+Navigation (Normal Mode)
+h j k l — move left, down, up, right (arrow alternatives)
+​
+
+w / b — jump forward / backward one word
+
+0 / $ — go to start / end of line
+
+gg / G — go to first / last line of file
+
+5G — go to line 5 (any number + G)
+
+Ctrl+d / Ctrl+u — scroll down / up half page
+
+Editing (Normal Mode)
+dd — delete current line
+​
+
+yy — copy (yank) current line
+
+p — paste below cursor
+
+u — undo last action
+
+Ctrl+r — redo
+
+cw — change (delete + enter Insert mode) current word
+
+x — delete character under cursor
+
+r — replace single character (then type new char)
+
+Search & Replace (Command Mode)
+/word — search forward for "word"; press n for next match
+
+?word — search backward
+
+:%s/old/new/g — replace all "old" with "new" in file
+
+:%s/old/new/gc — replace with confirmation each time
+
+Visual Mode
+v — enter Visual mode (select character by character)
+
+V — select entire lines
+
+Ctrl+v — block/column selection
+
+After selecting: d to delete, y to copy, > to indent
+
+Save & Quit (Command Mode)
+Command	Action
+:w	Save
+​
+:q	Quit
+​
+:wq	Save and quit
+​
+:q!	Force quit without saving
+:w filename	Save as new file
+Useful Extras
+:set number — show line numbers
+
+:set syntax=python — enable syntax highlighting
+
+. — repeat last action
+
+:%d — delete all content
+
