@@ -13,6 +13,8 @@ All laboratory assignments will be completed on time according to the course dea
 **University:** :AUCA 
 **Semester:** Spring 2026  
 
+I am fully conversant with the AUCA syllabus requirements and policies. I accept complete accountability for meeting all course deadlines and deliverables. All assignments are original work, documented with integrity, and exceed the core criteria provided by the instructor.
+
 ---
 
 ## Overview  
